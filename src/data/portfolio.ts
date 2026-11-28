@@ -1,0 +1,282 @@
+import type { LucideIcon } from 'lucide-react';
+import {
+  Code2,
+  Database,
+  Layers,
+  Wrench,
+  Globe,
+  Terminal,
+  Cloud,
+  Users,
+  Award,
+} from 'lucide-react';
+
+export const profile = {
+  name: 'Anosha Kanwal',
+  monogram: 'AK',
+  photo: '/profile.jpeg',
+  role: 'Third-year Computer Science Student',
+  university: 'Effat University',
+  location: 'Jeddah, Saudi Arabia',
+  tagline: 'Building beyond the classroom.',
+  heroSubtitle:
+    'Computer Science student building real projects across mobile apps, full-stack web development, data, and intelligent systems.',
+  about:
+    'I am a third-year Computer Science student at Effat University with hands-on experience building and shipping projects end-to-end. I enjoy moving from a problem and an interface to a working product, whether that means a React Native app, a full-stack planner, a data explorer, or an AI-driven system. I am comfortable collaborating through Git, documenting my work, and learning new stacks quickly as I grow toward software engineering.',
+  contact: {
+    email: 'anoshakanwal1812@gmail.com',
+    github: 'https://github.com/anoshakanwalt',
+    linkedin: 'https://linkedin.com/in/anosha-kanwal',
+  },
+};
+
+export interface TimelineEntry {
+  year: string;
+  title: string;
+  description: string;
+  status: 'completed' | 'current' | 'planned';
+}
+
+export const timeline: TimelineEntry[] = [
+  {
+    year: '2024',
+    title: 'Began Computer Science at Effat University',
+    description:
+      'Started a Bachelor of Computer Science in Jeddah, building a foundation across programming, data, statistics, and design.',
+    status: 'completed',
+  },
+  {
+    year: '2025',
+    title: 'Started shipping real projects',
+    description:
+      'Built Little Lemon with React Native, TypeScript, and Expo, then developed TripWise as a full-stack travel itinerary planner.',
+    status: 'completed',
+  },
+  {
+    year: '2025–2026',
+    title: 'Explored mobile development and data',
+    description:
+      'Built and reworked EarthPulse, a cross-platform climate and development data explorer maintained as a public repository.',
+    status: 'completed',
+  },
+  {
+    year: 'Fall 2026',
+    title: 'Designing intelligent flood-response systems',
+    description:
+      'Currently developing a multi-agent rainwater management simulation for an Artificial Intelligence course project.',
+    status: 'current',
+  },
+];
+
+export type ProjectStatus = 'completed' | 'in-progress' | 'planned';
+
+export interface ProjectCaseStudy {
+  heading: string;
+  body: string;
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  tagline: string;
+  description: string;
+  status: ProjectStatus;
+  technologies: string[];
+  sourceUrl: string;
+  accent: 'lavender' | 'sky' | 'emerald' | 'amber';
+  caseStudy: ProjectCaseStudy[];
+}
+
+export const projects: Project[] = [
+  {
+    id: 'earthpulse',
+    title: 'EarthPulse',
+    tagline: 'Climate & Development Data Explorer',
+    description:
+      'A cross-platform app exploring global climate and development trends through a 2000–2023 year slider, heat and rainfall extremes, World Bank country trends, and a compare-two-years card.',
+    status: 'completed',
+    technologies: ['React Native', 'Expo', 'World Bank data'],
+    sourceUrl: 'https://github.com/anoshakanwalt/EarthPulse',
+    accent: 'lavender',
+    caseStudy: [
+      {
+        heading: 'Overview',
+        body: 'EarthPulse turns climate and development data into an explorable mobile experience. The interface brings together a year slider, country trends, environmental extremes, and side-by-side comparison.',
+      },
+      {
+        heading: 'What I built',
+        body: 'I built and reworked the app into a v2 that runs cleanly in Expo Go, then maintained it as a public, documented GitHub repository.',
+      },
+    ],
+  },
+  {
+    id: 'little-lemon',
+    title: 'Little Lemon',
+    tagline: 'React Native Mobile App',
+    description:
+      'A cross-platform restaurant app built as a certificate capstone, with mobile UI screens, navigation, and component state implemented in React Native, TypeScript, and Expo.',
+    status: 'completed',
+    technologies: ['React Native', 'TypeScript', 'Expo'],
+    sourceUrl: 'https://github.com/anoshakanwalt/LittleLemon',
+    accent: 'sky',
+    caseStudy: [
+      {
+        heading: 'Overview',
+        body: 'Little Lemon is a mobile restaurant experience focused on the core patterns needed for a polished cross-platform app.',
+      },
+      {
+        heading: 'What I built',
+        body: 'I implemented the interface screens, navigation flow, and component state while working with React Native, TypeScript, and Expo.',
+      },
+    ],
+  },
+  {
+    id: 'tripwise',
+    title: 'TripWise',
+    tagline: 'Full-Stack Travel Itinerary Planner',
+    description:
+      'A full-stack travel itinerary planner built from interface to working application, with authentication and data management included.',
+    status: 'completed',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
+    sourceUrl: 'https://github.com/anoshakanwalt/TripWise',
+    accent: 'emerald',
+    caseStudy: [
+      {
+        heading: 'Overview',
+        body: 'TripWise helps users organize travel plans through a complete web application rather than a standalone interface.',
+      },
+      {
+        heading: 'What I built',
+        body: 'I worked across the UI and backend to deliver authentication and data management in a working, secure application.',
+      },
+    ],
+  },
+  {
+    id: 'rainwater-management',
+    title: 'Intelligent Multi-Agent Rainwater Management',
+    tagline: 'Urban Flood Mitigation',
+    description:
+      'An Artificial Intelligence course project in progress: a multi-agent simulation that coordinates urban flood-response decisions from rainfall intensity, storage capacity, and route availability.',
+    status: 'in-progress',
+    technologies: ['Artificial Intelligence', 'Multi-agent systems', 'Simulation'],
+    sourceUrl: '',
+    accent: 'amber',
+    caseStudy: [
+      {
+        heading: 'Overview',
+        body: 'The project explores how multiple agents can coordinate responses to changing urban flood conditions using real-time environmental and infrastructure inputs.',
+      },
+      {
+        heading: 'Current stage',
+        body: 'The system is currently being designed as part of an Artificial Intelligence course at Effat University. Implementation details will be added as the project develops.',
+      },
+    ],
+  },
+];
+
+export interface SkillCategory {
+  label: string;
+  icon: LucideIcon;
+  skills: string[];
+}
+
+export const skillCategories: SkillCategory[] = [
+  {
+    label: 'Programming',
+    icon: Code2,
+    skills: ['JavaScript', 'TypeScript', 'Python', 'PHP'],
+  },
+  {
+    label: 'Web & Mobile',
+    icon: Globe,
+    skills: ['React', 'React Native', 'Expo', 'HTML/CSS'],
+  },
+  {
+    label: 'Data & Databases',
+    icon: Database,
+    skills: ['MySQL', 'Pandas', 'Seaborn'],
+  },
+  {
+    label: 'Tools & Practice',
+    icon: Wrench,
+    skills: ['Git/GitHub', 'UX/UI design fundamentals', 'Documentation', 'Git-based collaboration'],
+  },
+];
+
+export interface FocusItem {
+  title: string;
+  detail: string;
+  icon: LucideIcon;
+}
+
+export const currentFocus: FocusItem[] = [
+  {
+    title: 'Coursework',
+    detail: 'Data Science, Statistics for Computing, Introductory Statistics, and UX/UI Design at Effat University.',
+    icon: Layers,
+  },
+  {
+    title: 'Current project',
+    detail: 'Designing a multi-agent rainwater management simulation for urban flood mitigation.',
+    icon: Terminal,
+  },
+  {
+    title: 'Technical direction',
+    detail: 'Growing through end-to-end product work across mobile interfaces, full-stack web apps, data, and intelligent systems.',
+    icon: Cloud,
+  },
+];
+
+export interface ExperienceEntry {
+  role: string;
+  organization: string;
+  period: string;
+  description: string;
+}
+
+export const experience: ExperienceEntry[] = [
+  {
+    role: 'Computer Society Core Member',
+    organization: 'IEEE Computer Society',
+    period: 'Oct 2025 — Present',
+    description: 'Contributing as a core member of the university computer society.',
+  },
+  {
+    role: 'Freelance Writer',
+    organization: 'Litlight Publication',
+    period: 'Aug 2022 — Aug 2024',
+    description: 'Co-authored a published literary anthology.',
+  },
+  {
+    role: 'Freelance Writer',
+    organization: 'The Black Inks Publications',
+    period: 'Sep 2022',
+    description: 'Co-authored a published literary anthology.',
+  },
+];
+
+export interface Certification {
+  name: string;
+  issuer: string;
+  date: string;
+}
+
+export const certifications: Certification[] = [
+  { name: 'Introduction to DevOps', issuer: 'IBM / Coursera', date: 'Nov 2026' },
+  { name: 'Meta React Native', issuer: 'Meta', date: 'Aug 2025' },
+  { name: 'Python Data Structures', issuer: 'University of Michigan', date: 'Dec 2024' },
+  { name: 'Programming for Everybody (Getting Started with Python)', issuer: 'University of Michigan', date: 'Dec 2024' },
+];
+
+export const languages = ['English — native/bilingual', 'Urdu — native/bilingual'];
+
+export const navLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export const _icons = { Users, Award };
