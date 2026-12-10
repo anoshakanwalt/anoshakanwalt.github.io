@@ -38,6 +38,22 @@ const accentMap = {
     fill: 'rgba(252,211,77,0.08)',
     glow: 'bg-amber-900/20',
   },
+  rose: {
+    text: 'text-rose-200',
+    border: 'border-rose-400/30',
+    bg: 'bg-rose-400/5',
+    stroke: 'rgba(253,164,175,0.5)',
+    fill: 'rgba(253,164,175,0.08)',
+    glow: 'bg-rose-900/20',
+  },
+  cyan: {
+    text: 'text-cyan-200',
+    border: 'border-cyan-400/30',
+    bg: 'bg-cyan-400/5',
+    stroke: 'rgba(103,232,249,0.5)',
+    fill: 'rgba(103,232,249,0.08)',
+    glow: 'bg-cyan-900/20',
+  },
 } as const;
 
 export function Projects() {
@@ -144,7 +160,7 @@ function ProjectCard({
             Case study
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
           </button>
-          {project.sourceUrl ? (
+          {project.sourceUrl && (
             <a
               href={project.sourceUrl}
               target="_blank"
@@ -154,11 +170,6 @@ function ProjectCard({
               <ExternalLink className="h-3.5 w-3.5" />
               Source
             </a>
-          ) : (
-            <span className="flex items-center gap-1.5 font-mono text-sm text-bone-400/40">
-              <ExternalLink className="h-3.5 w-3.5" />
-              No link yet
-            </span>
           )}
         </div>
       </div>
@@ -181,6 +192,10 @@ function ProjectPreview({
       return <MobileAppPreview stroke={accent.stroke} fill={accent.fill} />;
     case 'tripwise':
       return <TripRoutePreview stroke={accent.stroke} fill={accent.fill} />;
+    case 'car-repair-assistant':
+      return <WorkflowPreview stroke={accent.stroke} fill={accent.fill} />;
+    case 'exoplanet-transfer':
+      return <TransferLearningPreview stroke={accent.stroke} fill={accent.fill} />;
     default:
       return <FloodSimPreview stroke={accent.stroke} fill={accent.fill} />;
   }
@@ -340,6 +355,104 @@ function FloodSimPreview({ stroke, fill }: { stroke: string; fill: string }) {
       <line x1="150" y1="126" x2="182" y2="126" stroke={stroke} strokeWidth="0.5" strokeDasharray="3 3" />
       {/* Water level line */}
       <path d="M 28 96 q 8 -6 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0" stroke={stroke} strokeWidth="0.75" fill="none" opacity="0.8" />
+    </svg>
+  );
+}
+
+/* Car repair assistant: request intake, AI confidence check, branching to auto-approve or human review */
+function WorkflowPreview({ stroke, fill }: { stroke: string; fill: string }) {
+  return (
+    <svg className="h-full w-full p-6" viewBox="0 0 240 180" fill="none" aria-hidden="true">
+      {/* Intake box */}
+      <rect x="16" y="78" width="42" height="26" rx="2" stroke={stroke} strokeWidth="0.9" fill={fill} />
+      <line x1="23" y1="87" x2="51" y2="87" stroke={stroke} strokeWidth="0.5" opacity="0.7" />
+      <line x1="23" y1="94" x2="43" y2="94" stroke={stroke} strokeWidth="0.5" opacity="0.5" />
+      {/* Arrow to classifier */}
+      <line x1="58" y1="91" x2="84" y2="91" stroke={stroke} strokeWidth="0.75" />
+      <path d="M 80 87 L 86 91 L 80 95" stroke={stroke} strokeWidth="0.75" fill="none" />
+      {/* AI confidence diamond */}
+      <path
+        d="M 116 66 L 144 91 L 116 116 L 88 91 Z"
+        stroke={stroke}
+        strokeWidth="0.9"
+        fill={fill}
+      />
+      <text x="116" y="88" textAnchor="middle" fontSize="9" fill={stroke} fontFamily="monospace">
+        AI
+      </text>
+      <text x="116" y="99" textAnchor="middle" fontSize="6" fill={stroke} fontFamily="monospace" opacity="0.8">
+        score
+      </text>
+      {/* Branch: high confidence -> approved */}
+      <line x1="144" y1="91" x2="150" y2="91" stroke={stroke} strokeWidth="0.75" />
+      <path d="M 150 76 C 164 76, 170 60, 184 60" stroke={stroke} strokeWidth="0.75" fill="none" />
+      <path d="M 180 57 L 186 60 L 180 63" stroke={stroke} strokeWidth="0.75" fill="none" />
+      <circle cx="202" cy="60" r="12" stroke={stroke} strokeWidth="0.9" fill={fill} />
+      <path d="M 196 60 l 4 4 l 8 -9" stroke={stroke} strokeWidth="1.1" fill="none" />
+      {/* Branch: low confidence -> human review */}
+      <path d="M 150 106 C 164 106, 170 124, 184 124" stroke={stroke} strokeWidth="0.75" fill="none" />
+      <path d="M 180 121 L 186 124 L 180 127" stroke={stroke} strokeWidth="0.75" fill="none" />
+      <rect x="192" y="112" width="24" height="24" rx="2" stroke={stroke} strokeWidth="0.9" fill={fill} />
+      <circle cx="204" cy="121" r="3.2" stroke={stroke} strokeWidth="0.75" />
+      <path d="M 198 131 q 6 -6 12 0" stroke={stroke} strokeWidth="0.75" fill="none" />
+      {/* Confidence meter under the diamond */}
+      <line x1="94" y1="140" x2="138" y2="140" stroke={stroke} strokeWidth="0.5" opacity="0.4" />
+      <circle cx="94" cy="140" r="1.3" fill={stroke} opacity="0.6" />
+      <circle cx="116" cy="140" r="1.3" fill={stroke} opacity="0.6" />
+      <circle cx="138" cy="140" r="1.3" fill={stroke} opacity="0.6" />
+      <rect x="94" y="137" width="24" height="6" rx="1" fill={stroke} opacity="0.35" />
+    </svg>
+  );
+}
+
+/* Exoplanet transfer: two scatter distributions (Kepler, TESS) linked by a model arrow, with a regression line and a gap marker */
+function TransferLearningPreview({ stroke, fill }: { stroke: string; fill: string }) {
+  const keplerPoints: [number, number][] = [
+    [34, 120], [44, 108], [52, 128], [40, 96], [58, 112], [48, 134], [62, 100], [36, 140],
+  ];
+  const tessPoints: [number, number][] = [
+    [182, 60], [194, 78], [206, 54], [190, 96], [202, 70], [212, 88], [184, 84], [198, 104],
+  ];
+
+  return (
+    <svg className="h-full w-full p-6" viewBox="0 0 240 180" fill="none" aria-hidden="true">
+      {/* Kepler panel */}
+      <rect x="20" y="84" width="60" height="64" rx="2" stroke={stroke} strokeWidth="0.75" fill={fill} />
+      <line x1="20" y1="148" x2="80" y2="148" stroke={stroke} strokeWidth="0.5" opacity="0.5" />
+      <line x1="20" y1="84" x2="20" y2="148" stroke={stroke} strokeWidth="0.5" opacity="0.5" />
+      <path d="M 28 138 L 72 100" stroke={stroke} strokeWidth="0.75" strokeDasharray="2 2" opacity="0.8" />
+      {keplerPoints.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="2" fill={stroke} opacity="0.75" />
+      ))}
+      <text x="50" y="76" textAnchor="middle" fontSize="7" fill={stroke} fontFamily="monospace" opacity="0.8">
+        KEPLER
+      </text>
+
+      {/* Model arrow */}
+      <line x1="84" y1="110" x2="150" y2="90" stroke={stroke} strokeWidth="0.75" />
+      <path d="M 145 85 L 152 90 L 146 96" stroke={stroke} strokeWidth="0.75" fill="none" />
+      <text x="116" y="92" textAnchor="middle" fontSize="6" fill={stroke} fontFamily="monospace" opacity="0.7">
+        model
+      </text>
+
+      {/* TESS panel */}
+      <rect x="160" y="32" width="60" height="64" rx="2" stroke={stroke} strokeWidth="0.75" fill={fill} />
+      <line x1="160" y1="96" x2="220" y2="96" stroke={stroke} strokeWidth="0.5" opacity="0.5" />
+      <line x1="160" y1="32" x2="160" y2="96" stroke={stroke} strokeWidth="0.5" opacity="0.5" />
+      {/* Predicted trend (dashed) vs actual spread, showing the gap */}
+      <path d="M 166 88 L 214 44" stroke={stroke} strokeWidth="0.6" strokeDasharray="2 2" opacity="0.5" />
+      {tessPoints.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="2" fill={stroke} opacity="0.9" />
+      ))}
+      <text x="190" y="24" textAnchor="middle" fontSize="7" fill={stroke} fontFamily="monospace" opacity="0.8">
+        TESS
+      </text>
+
+      {/* Gap marker */}
+      <line x1="118" y1="140" x2="226" y2="140" stroke={stroke} strokeWidth="0.4" opacity="0.3" />
+      <text x="172" y="150" textAnchor="middle" fontSize="6" fill={stroke} fontFamily="monospace" opacity="0.6">
+        transfer gap
+      </text>
     </svg>
   );
 }

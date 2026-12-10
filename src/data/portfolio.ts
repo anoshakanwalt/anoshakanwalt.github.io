@@ -9,6 +9,7 @@ import {
   Cloud,
   Users,
   Award,
+  Cpu,
 } from 'lucide-react';
 
 export const profile = {
@@ -83,7 +84,7 @@ export interface Project {
   status: ProjectStatus;
   technologies: string[];
   sourceUrl: string;
-  accent: 'lavender' | 'sky' | 'emerald' | 'amber';
+  accent: 'lavender' | 'sky' | 'emerald' | 'amber' | 'rose' | 'cyan';
   caseStudy: ProjectCaseStudy[];
 }
 
@@ -138,7 +139,7 @@ export const projects: Project[] = [
       'A full-stack travel itinerary planner built from interface to working application, with authentication and data management included.',
     status: 'completed',
     technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
-    sourceUrl: 'https://github.com/anoshakanwalt/TripWise',
+    sourceUrl: '',
     accent: 'emerald',
     caseStudy: [
       {
@@ -148,6 +149,48 @@ export const projects: Project[] = [
       {
         heading: 'What I built',
         body: 'I worked across the UI and backend to deliver authentication and data management in a working, secure application.',
+      },
+    ],
+  },
+  {
+    id: 'car-repair-assistant',
+    title: 'AI Car Repair Assistant with Verified Outcomes',
+    tagline: 'Trust-Verified Car Repair Platform',
+    description:
+      'A trust-verification platform for car repairs, built for a Software Engineering course with a team of 3. AI triage assesses urgency and routes drivers to matched workshops, quotes require approval for any extra work, and a 7-day post-repair check with dispute handling closes the loop between quote, bill, and outcome.',
+    status: 'in-progress',
+    technologies: ['AI triage', 'React (planned)', 'FastAPI (planned)', 'PostgreSQL/PostGIS (planned)'],
+    sourceUrl: 'https://github.com/anoshakanwalt/SWE-Project',
+    accent: 'rose',
+    caseStudy: [
+      {
+        heading: 'Overview',
+        body: 'Existing car-repair apps stop at matching a driver to a workshop — nothing connects the quote to the final bill or to whether the car was actually fixed. This project adds a trust-verification layer covering the whole repair: AI triage with safety flags, workshops ranked by verified record, approval-gated quotes, and a post-repair check with dispute handling. Self-checking AI tracks its own accuracy per specialty and routes uncertain cases to general inspection.',
+      },
+      {
+        heading: 'Current stage',
+        body: 'A working prototype with driver, workshop, and admin views has been built (HTML, CSS, JavaScript, using Claude for triage), alongside an SRS, UML and C4 diagrams, and a demo video and poster. The planned full system uses React, FastAPI, PostgreSQL with PostGIS, and Google Maps.',
+      },
+    ],
+  },
+  {
+    id: 'exoplanet-transfer',
+    title: 'Cross-Mission Exoplanet Size Prediction',
+    tagline: 'Do Planet-Size Models Transfer from Kepler to TESS?',
+    description:
+      'A data science project testing whether a regression model trained on NASA’s Kepler exoplanet data can predict planet sizes found by the newer TESS mission, and diagnosing why the prediction gap appears. Built with a team of 4 for a Data Science course.',
+    status: 'in-progress',
+    technologies: ['Python', 'scikit-learn', 'Pandas', 'Random Forest', 'Linear Regression'],
+    sourceUrl: '',
+    accent: 'cyan',
+    caseStudy: [
+      {
+        heading: 'Overview',
+        body: 'Planet surveys like Kepler and TESS watch different stars with different detection limits, so a model trained on one mission’s planets can struggle to generalize to the other. Using a 2026 NASA Exoplanet Archive catalog of over 4,700 confirmed planets, this project trains linear regression and random forest models on Kepler planets, then tests how much accuracy drops when applied to held-out TESS planets.',
+      },
+      {
+        heading: 'Current stage',
+        body: 'An early untuned check already shows a clear transfer gap: a random forest scored an R² of 0.37 on held-out Kepler planets but −1.16 on TESS, underestimating TESS planet sizes roughly threefold. Next steps are tuning the Kepler model, measuring the transfer gap with bootstrapped uncertainty, and using feature importance and partial dependence plots to explain and attempt to close the gap.',
       },
     ],
   },
@@ -200,6 +243,11 @@ export const skillCategories: SkillCategory[] = [
     label: 'Tools & Practice',
     icon: Wrench,
     skills: ['Git/GitHub', 'UX/UI design fundamentals', 'Documentation', 'Git-based collaboration'],
+  },
+  {
+    label: 'AI & Systems Design',
+    icon: Cpu,
+    skills: ['AI/ML concepts', 'Confidence-scoring logic', 'Multi-agent systems', 'Workflow design'],
   },
 ];
 
