@@ -62,8 +62,8 @@
   --accent-cyan-fill: rgba(14, 116, 144, 0.1);
 
   --hairline: rgba(86, 63, 112, 0.28);
-  --grid-line: rgba(86, 63, 112, 0.09);
-  --grid-line-fine: rgba(86, 63, 112, 0.07);
+  --grid-line: rgba(86, 63, 112, 0.17);
+  --grid-line-fine: rgba(86, 63, 112, 0.12);
   --ambient-glow: rgba(106, 79, 138, 0.22);
   --selection-bg: rgba(106, 79, 138, 0.22);
   --selection-fg: #171614;
@@ -120,8 +120,8 @@
   --accent-cyan-fill: rgba(103, 232, 249, 0.08);
 
   --hairline: rgba(154, 130, 191, 0.14);
-  --grid-line: rgba(154, 130, 191, 0.07);
-  --grid-line-fine: rgba(154, 130, 191, 0.05);
+  --grid-line: rgba(154, 130, 191, 0.15);
+  --grid-line-fine: rgba(154, 130, 191, 0.1);
   --ambient-glow: rgba(154, 130, 191, 0.2);
   --selection-bg: rgba(154, 130, 191, 0.25);
   --selection-fg: #f6f5f2;

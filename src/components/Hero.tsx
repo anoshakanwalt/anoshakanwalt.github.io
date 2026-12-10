@@ -53,9 +53,7 @@ export function Hero() {
           </div>
 
           <h1 className="font-display text-4xl font-medium leading-[1.05] tracking-tightest text-bone-50 text-balance sm:text-5xl lg:text-6xl">
-            Building beyond
-            <br />
-            the classroom.
+            {profile.name}
           </h1>
 
           <p className="max-w-md text-lg leading-relaxed text-bone-300 text-balance">
