@@ -62,9 +62,9 @@ export const timeline: TimelineEntry[] = [
   },
   {
     year: 'Fall 2026',
-    title: 'Designing intelligent flood-response systems',
+    title: 'Building three course projects in parallel',
     description:
-      'Currently developing a multi-agent rainwater management simulation for an Artificial Intelligence course project.',
+      'Currently developing an AI-assisted car repair platform with trust verification, a multi-agent rainwater management simulation for urban flood response, and a cross-mission exoplanet size prediction model (Kepler to TESS).',
     status: 'current',
   },
 ];
@@ -264,8 +264,8 @@ export const currentFocus: FocusItem[] = [
     icon: Layers,
   },
   {
-    title: 'Current project',
-    detail: 'Designing a multi-agent rainwater management simulation for urban flood mitigation.',
+    title: 'Current projects',
+    detail: 'Three in parallel: an AI-assisted car repair platform with trust verification, a multi-agent rainwater management simulation for urban flood mitigation, and a cross-mission exoplanet size prediction model (Kepler to TESS).',
     icon: Terminal,
   },
   {

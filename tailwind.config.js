@@ -1,36 +1,41 @@
 /** @type {import('tailwindcss').Config} */
+function themeColor(name) {
+  return `rgb(var(--color-${name}) / <alpha-value>)`;
+}
+
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
         ink: {
-          950: '#0a0a0c',
-          900: '#0f0f12',
-          850: '#141418',
-          800: '#1a1a1f',
-          700: '#222228',
-          600: '#2d2d35',
-          500: '#3a3a44',
+          950: themeColor('ink-950'),
+          900: themeColor('ink-900'),
+          850: themeColor('ink-850'),
+          800: themeColor('ink-800'),
+          700: themeColor('ink-700'),
+          600: themeColor('ink-600'),
+          500: themeColor('ink-500'),
         },
         lavender: {
-          50: '#f4f1f9',
-          100: '#e7dfef',
-          200: '#cfc0de',
-          300: '#b8a3d0',
-          400: '#9a82bf',
-          500: '#7e64a3',
-          600: '#6a4f8a',
-          700: '#563f70',
-          800: '#423256',
-          900: '#332744',
+          50: themeColor('lavender-50'),
+          100: themeColor('lavender-100'),
+          200: themeColor('lavender-200'),
+          300: themeColor('lavender-300'),
+          400: themeColor('lavender-400'),
+          500: themeColor('lavender-500'),
+          600: themeColor('lavender-600'),
+          700: themeColor('lavender-700'),
+          800: themeColor('lavender-800'),
+          900: themeColor('lavender-900'),
         },
         bone: {
-          50: '#f6f5f2',
-          100: '#eceae3',
-          200: '#d4d1c8',
-          300: '#a8a49b',
-          400: '#7d7a72',
+          50: themeColor('bone-50'),
+          100: themeColor('bone-100'),
+          200: themeColor('bone-200'),
+          300: themeColor('bone-300'),
+          400: themeColor('bone-400'),
         },
       },
       fontFamily: {

@@ -4,11 +4,88 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Theme tokens: the same names (ink-*, bone-*, lavender-*) are used in every
+  component's classNames in both themes. What changes is the color each one
+  resolves to: `:root` is the light theme, `.dark` is the dark theme (the
+  site's original look). A small inline script in index.html adds/removes
+  the `dark` class on <html> before paint, based on localStorage + the
+  visitor's system preference, so there's no flash of the wrong theme.
+*/
 :root {
-  --lavender: #9a82bf;
-  --lavender-dim: #6a4f8a;
-  --ink: #0a0a0c;
-  --bone: #eceae3;
+  /* light theme */
+  --color-ink-950: 250 249 246;
+  --color-ink-900: 244 243 238;
+  --color-ink-850: 255 255 255;
+  --color-ink-800: 238 236 230;
+  --color-ink-700: 225 222 213;
+  --color-ink-600: 205 201 190;
+  --color-ink-500: 182 177 165;
+
+  --color-bone-50: 23 22 20;
+  --color-bone-100: 38 36 33;
+  --color-bone-200: 74 71 65;
+  --color-bone-300: 112 108 99;
+  --color-bone-400: 150 145 134;
+
+  --color-lavender-50: 244 241 249;
+  --color-lavender-100: 86 63 112;
+  --color-lavender-200: 106 79 138;
+  --color-lavender-300: 126 100 163;
+  --color-lavender-400: 154 130 191;
+  --color-lavender-500: 126 100 163;
+  --color-lavender-600: 106 79 138;
+  --color-lavender-700: 86 63 112;
+  --color-lavender-800: 66 50 86;
+  --color-lavender-900: 51 39 68;
+
+  --hairline: rgba(106, 79, 138, 0.18);
+  --grid-line: rgba(106, 79, 138, 0.05);
+  --grid-line-fine: rgba(106, 79, 138, 0.04);
+  --ambient-glow: rgba(106, 79, 138, 0.08);
+  --selection-bg: rgba(106, 79, 138, 0.18);
+  --selection-fg: #171614;
+  --scrollbar-track: #f4f3ee;
+  --scrollbar-thumb: #cdc9be;
+  --scrollbar-thumb-hover: #b6b1a5;
+}
+
+.dark {
+  /* dark theme (original design) */
+  --color-ink-950: 10 10 12;
+  --color-ink-900: 15 15 18;
+  --color-ink-850: 20 20 24;
+  --color-ink-800: 26 26 31;
+  --color-ink-700: 34 34 40;
+  --color-ink-600: 45 45 53;
+  --color-ink-500: 58 58 68;
+
+  --color-bone-50: 246 245 242;
+  --color-bone-100: 236 234 227;
+  --color-bone-200: 212 209 200;
+  --color-bone-300: 168 164 155;
+  --color-bone-400: 125 122 114;
+
+  --color-lavender-50: 244 241 249;
+  --color-lavender-100: 231 223 239;
+  --color-lavender-200: 207 192 222;
+  --color-lavender-300: 184 163 208;
+  --color-lavender-400: 154 130 191;
+  --color-lavender-500: 126 100 163;
+  --color-lavender-600: 106 79 138;
+  --color-lavender-700: 86 63 112;
+  --color-lavender-800: 66 50 86;
+  --color-lavender-900: 51 39 68;
+
+  --hairline: rgba(154, 130, 191, 0.12);
+  --grid-line: rgba(154, 130, 191, 0.04);
+  --grid-line-fine: rgba(154, 130, 191, 0.03);
+  --ambient-glow: rgba(106, 79, 138, 0.12);
+  --selection-bg: rgba(154, 130, 191, 0.25);
+  --selection-fg: #f6f5f2;
+  --scrollbar-track: #0a0a0c;
+  --scrollbar-thumb: #2d2d35;
+  --scrollbar-thumb-hover: #3a3a44;
 }
 
 html {
@@ -16,13 +93,13 @@ html {
 }
 
 body {
-  @apply bg-ink-950 text-bone-100 antialiased;
+  @apply bg-ink-950 text-bone-100 antialiased transition-colors duration-300;
   font-feature-settings: "cv11", "ss01";
 }
 
 ::selection {
-  background: rgba(154, 130, 191, 0.25);
-  color: #f6f5f2;
+  background: var(--selection-bg);
+  color: var(--selection-fg);
 }
 
 /* Reduced motion */
@@ -41,14 +118,14 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0c;
+  background: var(--scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2d2d35;
+  background: var(--scrollbar-thumb);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a3a44;
+  background: var(--scrollbar-thumb-hover);
 }
 
 @layer components {
@@ -58,24 +135,24 @@ body {
 
   .grid-bg {
     background-image:
-      linear-gradient(to right, rgba(154, 130, 191, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(154, 130, 191, 0.04) 1px, transparent 1px);
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
   .grid-bg-fine {
     background-image:
-      linear-gradient(to right, rgba(154, 130, 191, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(154, 130, 191, 0.03) 1px, transparent 1px);
+      linear-gradient(to right, var(--grid-line-fine) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line-fine) 1px, transparent 1px);
     background-size: 32px 32px;
   }
 
   .ambient-glow {
-    background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(106, 79, 138, 0.12), transparent 70%);
+    background: radial-gradient(ellipse 80% 50% at 50% 0%, var(--ambient-glow), transparent 70%);
   }
 
   .border-hairline {
-    border-color: rgba(154, 130, 191, 0.12);
+    border-color: var(--hairline);
   }
 
   .text-balance {
