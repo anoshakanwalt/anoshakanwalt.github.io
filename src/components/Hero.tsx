@@ -41,8 +41,8 @@ export function Hero() {
       <div className="ambient-glow absolute inset-0" />
 
       {/* Ambient corner glows */}
-      <div className="absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-lavender-900/20 blur-[120px]" />
-      <div className="absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-lavender-800/15 blur-[100px]" />
+      <div className="absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-lavender-400/20 blur-[120px]" />
+      <div className="absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-lavender-400/15 blur-[100px]" />
 
       <div className="relative mx-auto grid w-full max-w-6xl gap-16 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8">
         {/* Left: text */}

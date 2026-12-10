@@ -37,6 +37,15 @@ export default {
           300: themeColor('bone-300'),
           400: themeColor('bone-400'),
         },
+        /* Project-accent families: only the plain-text shade needs to flip
+           per theme (it's used without an opacity modifier, so it must stay
+           readable on its own). The low-opacity border/bg/glow uses of these
+           families keep Tailwind's built-in defaults unchanged. */
+        sky: { 200: themeColor('sky-200') },
+        emerald: { 200: themeColor('emerald-200'), 300: themeColor('emerald-300') },
+        amber: { 200: themeColor('amber-200') },
+        rose: { 200: themeColor('rose-200') },
+        cyan: { 200: themeColor('cyan-200') },
       },
       fontFamily: {
         sans: ['"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
