@@ -25,12 +25,14 @@ export function Skills() {
         <div className="grid gap-px border border-hairline bg-hairline sm:grid-cols-2">
           {skillCategories.map((category, i) => {
             const Icon = category.icon;
+            const isTrailingOdd =
+              skillCategories.length % 2 !== 0 && i === skillCategories.length - 1;
             return (
               <div
                 key={category.label}
                 className={`group bg-ink-850/60 p-8 transition-colors duration-300 hover:bg-ink-800/60 ${
-                  inView ? 'animate-fade-in' : 'opacity-0'
-                }`}
+                  isTrailingOdd ? 'sm:col-span-2' : ''
+                } ${inView ? 'animate-fade-in' : 'opacity-0'}`}
                 style={{ animationDelay: `${0.15 + i * 0.1}s` }}
               >
                 <div className="mb-6 flex items-center gap-3">
