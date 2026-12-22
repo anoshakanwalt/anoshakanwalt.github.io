@@ -6,7 +6,9 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-hairline bg-ink-950">
-      <div className="mx-auto max-w-6xl px-6 py-12 lg:px-8">
+      <div className="grid-bg absolute inset-0 opacity-20" />
+
+      <div className="relative mx-auto max-w-6xl px-6 py-12 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           {/* Monogram + name */}
           <div className="flex items-center gap-3">

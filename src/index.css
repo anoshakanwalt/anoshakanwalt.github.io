@@ -193,6 +193,10 @@ body {
     background: radial-gradient(ellipse 80% 50% at 50% 0%, var(--ambient-glow), transparent 70%);
   }
 
+  .ambient-glow-bottom {
+    background: radial-gradient(ellipse 80% 50% at 50% 100%, var(--ambient-glow), transparent 70%);
+  }
+
   .border-hairline {
     border-color: var(--hairline);
   }

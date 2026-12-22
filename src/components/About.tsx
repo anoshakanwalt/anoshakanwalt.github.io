@@ -52,7 +52,7 @@ export function About() {
               <span className="h-px flex-1 bg-hairline" />
             </div>
 
-            <div className="relative space-y-8 before:absolute before:left-[7px] before:top-2 before:h-full before:w-px before:bg-gradient-to-b before:from-lavender-400/30 before:via-lavender-400/15 before:to-transparent">
+            <div className="relative space-y-8 before:absolute before:left-[7px] before:top-2 before:h-full before:w-px before:bg-gradient-to-b before:from-lavender-400/70 before:via-lavender-400/55 before:to-lavender-400/30">
               {timeline.map((entry, i) => (
                 <TimelineNode key={i} entry={entry} index={i} />
               ))}
