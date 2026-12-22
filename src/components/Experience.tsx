@@ -7,8 +7,6 @@ export function Experience() {
 
   return (
     <section id="experience" className="relative border-t border-hairline py-24 lg:py-32">
-      <div className="grid-bg absolute inset-0 opacity-30" />
-
       <div ref={ref} className="relative mx-auto max-w-6xl px-6 lg:px-8">
         <div className={`mb-16 ${inView ? 'animate-fade-in' : 'opacity-0'}`}>
           <div className="mb-4 flex items-center gap-3">

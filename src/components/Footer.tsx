@@ -5,8 +5,8 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-hairline bg-ink-950">
-      <div className="grid-bg absolute inset-0 opacity-20" />
+    <footer className="relative overflow-hidden border-t border-hairline bg-ink-950">
+      <div className="ambient-glow-bottom absolute inset-0" />
 
       <div className="relative mx-auto max-w-6xl px-6 py-12 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
